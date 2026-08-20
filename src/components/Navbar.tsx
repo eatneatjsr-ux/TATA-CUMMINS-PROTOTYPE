@@ -11,6 +11,7 @@ import {
   Check,
   ChevronDown,
   HandMetal,
+  Menu,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -20,6 +21,7 @@ interface NavbarProps {
   onOpenEmergencyModal?: () => void;
   onOpenStopWork?: () => void;
   onOpenStopWorkModal?: () => void;
+  onOpenMobileMenu?: () => void;
   onToggleCopilot: () => void;
   onSelectTab: (tab: string) => void;
   activeTab?: string;
@@ -33,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenEmergencyModal,
   onOpenStopWork,
   onOpenStopWorkModal,
+  onOpenMobileMenu,
   onToggleCopilot,
   onSelectTab,
   activeTab = 'dashboard',
@@ -87,6 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const quickNavTabs = [
     { id: 'dashboard', label: 'Command Center' },
+    { id: 'insights', label: 'Safety Insights' },
     { id: 'risk_assessment', label: 'HIRA Matrix' },
     { id: 'critical_controls', label: 'LiveSafe 12' },
     { id: 'training', label: 'TCPL Academy' },
@@ -96,13 +100,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-[#121417] border-b border-white/10 select-none">
       {/* Top Tata Cummins Jamshedpur telemetry strip */}
-      <div className="bg-[#0B0C0E] border-b border-white/5 px-4 py-1 text-[10px] text-white/60 flex items-center justify-between font-mono tracking-tight">
+      <div className="bg-[#0B0C0E] border-b border-white/5 px-3 sm:px-4 py-1 text-[10px] text-white/60 flex items-center justify-between font-mono tracking-tight">
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
           <span className="bg-[#EF4444]/20 text-[#EF4444] font-bold px-1.5 py-0.2 rounded border border-[#EF4444]/30 text-[9px] uppercase tracking-wider">
             TATA CUMMINS
           </span>
-          <span className="text-white/80 font-medium">
-            TCPL Jamshedpur Plant (Telco Works) &mdash; Health, Safety & Environment Digital Operating System
+          <span className="text-white/80 font-medium truncate max-w-[200px] sm:max-w-none">
+            TCPL Jamshedpur &bull; Safety Operating System
           </span>
           <span className="hidden xl:inline-block text-[#22C55E] bg-[#22C55E]/10 px-1.5 py-0.2 rounded text-[9px] font-bold">
             ZERO HARM: 418 LTI-FREE DAYS
@@ -120,31 +124,42 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Identity & Quick Navigation */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
+          {/* Mobile Hamburger Drawer Trigger */}
+          {onOpenMobileMenu && (
+            <button
+              onClick={onOpenMobileMenu}
+              className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 active:scale-95 transition-all"
+              aria-label="Open Mobile Menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
+
           <div
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-2.5 cursor-pointer group"
             onClick={() => onSelectTab('dashboard')}
           >
-            <div className="flex items-center gap-1.5">
-              <div className="w-8 h-8 bg-[#EF4444] rounded flex items-center justify-center font-black text-white text-xs italic shadow-md shadow-[#EF4444]/30 font-mono tracking-tighter">
+            <div className="flex items-center gap-1">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#EF4444] rounded flex items-center justify-center font-black text-white text-[11px] sm:text-xs italic shadow-md shadow-[#EF4444]/30 font-mono tracking-tighter">
                 TCPL
               </div>
-              <div className="w-8 h-8 bg-[#F97316] rounded flex items-center justify-center font-black text-black text-xs italic shadow-md shadow-[#F97316]/20">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#F97316] rounded flex items-center justify-center font-black text-black text-[11px] sm:text-xs italic shadow-md shadow-[#F97316]/20">
                 360
               </div>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-base font-black tracking-tight text-white font-sans uppercase">
+                <span className="text-sm sm:text-base font-black tracking-tight text-white font-sans uppercase">
                   TATA CUMMINS
                 </span>
-                <span className="text-xs font-bold text-[#F97316] px-1 py-0.2 bg-[#F97316]/10 rounded border border-[#F97316]/30">
+                <span className="hidden sm:inline-block text-xs font-bold text-[#F97316] px-1 py-0.2 bg-[#F97316]/10 rounded border border-[#F97316]/30">
                   SAFETY360
                 </span>
               </div>
-              <div className="text-[9px] font-mono text-white/40 tracking-wider">
+              <div className="text-[8px] sm:text-[9px] font-mono text-white/40 tracking-wider">
                 JAMSHEDPUR PLANT 1 & 2
               </div>
             </div>

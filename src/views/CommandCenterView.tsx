@@ -27,6 +27,8 @@ import {
   ListChecks,
   Award,
   Radio,
+  TrendingUp,
+  Droplets,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -374,6 +376,43 @@ export const CommandCenterView: React.FC<CommandCenterProps> = ({
             <span className="text-[#22C55E] font-bold flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" /> 100% Passed Today
             </span>
+          </div>
+        </div>
+
+        {/* Feature: Live Safety Intelligence & Shift Insights Banner (12 cols) */}
+        <div className="col-span-12 bg-gradient-to-r from-[#121417] via-[#1a1714] to-[#121417] rounded-xl border border-[#F97316]/30 p-4 sm:p-5 shadow-2xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#F97316]/20 border border-[#F97316]/40 flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5 text-[#F97316] animate-pulse" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-[#F97316] font-bold uppercase tracking-widest">
+                    SHIFT A SAFETY INTELLIGENCE &bull; PREDICTIVE RISK INSIGHTS
+                  </span>
+                  <span className="bg-[#22C55E]/15 text-[#22C55E] text-[9px] font-mono font-bold px-1.5 py-0.2 rounded border border-[#22C55E]/30">
+                    LIVE
+                  </span>
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-white mt-0.5">
+                  High-Risk Shift Handover Briefing & Micro-Risk Forecast
+                </h3>
+                <p className="text-xs text-white/70 mt-1 max-w-2xl leading-relaxed">
+                  Peak traffic forecasted at Gate 4 Logistics (11:00-13:00). High humidity (84%) detected in 33kV switchyard &mdash; daily condensate purging required. 0 unresolved high-risk hazards on shop floor.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 self-start lg:self-center shrink-0">
+              <button
+                onClick={() => onSelectTab('insights')}
+                className="px-4 py-2 bg-[#F97316] hover:bg-[#EA580C] text-black font-bold text-xs uppercase tracking-wider rounded-lg transition-all shadow-md shadow-[#F97316]/20 flex items-center gap-1.5 cursor-pointer active:scale-95"
+              >
+                <span>Open Intelligence Hub</span>
+                <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
+              </button>
+            </div>
           </div>
         </div>
 

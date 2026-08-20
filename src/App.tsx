@@ -9,9 +9,12 @@ import { ReportHazardModal } from './components/ReportHazardModal';
 import { StopWorkModal } from './components/StopWorkModal';
 import { EmergencyModal } from './components/EmergencyModal';
 import { AICopilotDrawer } from './components/AICopilotDrawer';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { MobileMenuDrawer } from './components/MobileMenuDrawer';
 
 // Views
 import { CommandCenterView } from './views/CommandCenterView';
+import { InsightsView } from './views/InsightsView';
 import { HazardsView } from './views/HazardsView';
 import { NearMissView } from './views/NearMissView';
 import { IncidentsView } from './views/IncidentsView';
@@ -35,6 +38,7 @@ const MainLayout: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [isCopilotOpen, setIsCopilotOpen] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isHazardModalOpen, setIsHazardModalOpen] = useState<boolean>(false);
   const [isStopWorkModalOpen, setIsStopWorkModalOpen] = useState<boolean>(false);
   const [isEmergencyModalOpen, setIsEmergencyModalOpen] = useState<boolean>(false);
@@ -48,6 +52,13 @@ const MainLayout: React.FC = () => {
             onOpenReportHazard={() => setIsHazardModalOpen(true)}
             onOpenStopWork={() => setIsStopWorkModalOpen(true)}
             onToggleCopilot={() => setIsCopilotOpen((prev) => !prev)}
+          />
+        );
+      case 'insights':
+        return (
+          <InsightsView
+            onSelectTab={setActiveTab}
+            onOpenReportHazard={() => setIsHazardModalOpen(true)}
           />
         );
       case 'hazards':
@@ -110,13 +121,16 @@ const MainLayout: React.FC = () => {
         onOpenHazardModal={() => setIsHazardModalOpen(true)}
         onOpenStopWorkModal={() => setIsStopWorkModalOpen(true)}
         onOpenEmergencyModal={() => setIsEmergencyModalOpen(true)}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         onToggleCopilot={() => setIsCopilotOpen((prev) => !prev)}
+        onSelectTab={setActiveTab}
+        activeTab={activeTab}
         isCopilotOpen={isCopilotOpen}
       />
 
       {/* Main Workspace Frame */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Sidebar */}
+        {/* Sidebar (Desktop) */}
         <Sidebar
           activeTab={activeTab}
           onSelectTab={setActiveTab}
@@ -124,11 +138,40 @@ const MainLayout: React.FC = () => {
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         />
 
-        {/* Content View Container */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full custom-scrollbar">
+        {/* Content View Container with mobile bottom spacing */}
+        <main className="flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full custom-scrollbar pb-24 lg:pb-8">
           {renderActiveView()}
         </main>
       </div>
+
+      {/* Mobile Ergonomic Bottom Navigation Bar */}
+      <MobileBottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onOpenReportHazard={() => setIsHazardModalOpen(true)}
+        onOpenStopWork={() => setIsStopWorkModalOpen(true)}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
+
+      {/* Mobile Slide-over Menu Sheet */}
+      <MobileMenuDrawer
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onOpenReportHazard={() => {
+          setIsMobileMenuOpen(false);
+          setIsHazardModalOpen(true);
+        }}
+        onOpenStopWork={() => {
+          setIsMobileMenuOpen(false);
+          setIsStopWorkModalOpen(true);
+        }}
+        onOpenEmergency={() => {
+          setIsMobileMenuOpen(false);
+          setIsEmergencyModalOpen(true);
+        }}
+      />
 
       {/* Interactive Global Modals */}
       <ReportHazardModal

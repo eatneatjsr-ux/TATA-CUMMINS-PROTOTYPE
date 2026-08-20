@@ -22,6 +22,7 @@ import {
   MapPin,
   BookMarked,
   Layers,
+  Sparkles,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -39,6 +40,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab }) => {
 
   const mainNavigation = [
     { id: 'dashboard', label: 'Command Center', icon: LayoutDashboard, badge: null },
+    { id: 'insights', label: 'Safety Intelligence & Insights', icon: Sparkles, badge: 'AI Live', badgeColor: 'bg-[#F97316]/20 text-[#F97316] border-[#F97316]/30' },
     { id: 'hazards', label: 'Report Hazard', icon: AlertTriangle, badge: kpiMetrics.openHazards > 0 ? `${kpiMetrics.openHazards}` : null, badgeColor: 'bg-[#F97316]/20 text-[#F97316] border-[#F97316]/30' },
     { id: 'near_miss', label: 'Near Miss (Find It, Fix It)', icon: Eye, badge: kpiMetrics.nearMisses > 0 ? `${kpiMetrics.nearMisses}` : null, badgeColor: 'bg-[#3B82F6]/20 text-[#3B82F6] border-[#3B82F6]/30' },
     { id: 'incidents', label: 'Incident Log (Zero LTI)', icon: Activity, badge: null },
@@ -60,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab }) => {
   ];
 
   return (
-    <aside className="w-64 bg-[#0B0C0E] border-r border-white/10 flex flex-col h-[calc(100vh-4rem)] sticky top-16 select-none shrink-0">
+    <aside className="hidden lg:flex w-64 bg-[#0B0C0E] border-r border-white/10 flex-col h-[calc(100vh-4rem)] sticky top-16 select-none shrink-0">
       {/* Tata Cummins Operating Framework Header */}
       <div className="p-3 border-b border-white/5 bg-[#121417]">
         <div className="text-[10px] uppercase font-mono text-white/60 font-bold tracking-wider mb-1 flex items-center gap-1.5">

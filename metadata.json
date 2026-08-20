@@ -1,0 +1,6 @@
+{
+  "name": "TCPL SAFETY360 - Tata Cummins Jamshedpur HSE Platform",
+  "description": "Enterprise Health, Safety & Environment (HSE) Digital Management Platform for Tata Cummins Private Limited (TCPL), Jamshedpur Plant. Comprehensive hazard reporting, near-miss investigation, HIRA risk assessment, Stop Work Authority (SWA), 5-Why RCA, Tata & Cummins LiveSafe compliance, real-time plant telemetry, and AI Safety Copilot.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
